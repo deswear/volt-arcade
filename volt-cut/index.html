@@ -1478,6 +1478,16 @@ const voltDarkImg = new Image(); voltDarkImg._ready = false;
 voltDarkImg.onload = () => { voltDarkImg._ready = true; if (grid && grid.length && gameState === 'menu') render(); };
 voltDarkImg.src = 'arena_dark_circuit.png';
 
+const cutterSpriteImg = new Image(); cutterSpriteImg._ready = false;
+cutterSpriteImg.onload = () => { cutterSpriteImg._ready = true; if (grid && grid.length && gameState === 'menu') render(); };
+cutterSpriteImg.src = 'cutter_ship.png';
+const enemySpriteImg = new Image(); enemySpriteImg._ready = false;
+enemySpriteImg.onload = () => { enemySpriteImg._ready = true; if (grid && grid.length && gameState === 'menu') render(); };
+enemySpriteImg.src = 'enemy_core.png';
+const hunterSpriteImg = new Image(); hunterSpriteImg._ready = false;
+hunterSpriteImg.onload = () => { hunterSpriteImg._ready = true; if (grid && grid.length && gameState === 'menu') render(); };
+hunterSpriteImg.src = 'hunter_spark.png';
+
 const VOLT_REVEAL_URLS = [
   'reveal_01.png',
   'reveal_02.png',
@@ -1689,18 +1699,36 @@ function render() {
     const halka = e.type === 'splitter' ? '#fdba74' : e.type === 'mini' ? '#fde68a' : '#fb7185';
     ctx.shadowColor = freezeTimer > 0 ? '#38bdf8' : anaRenk;
     ctx.shadowBlur = 15;
-    ctx.strokeStyle = freezeTimer > 0 ? '#7dd3fc' : halka;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(ex, ey, rad + 3, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = freezeTimer > 0 ? '#0284c7' : anaRenk;
-    ctx.beginPath();
-    ctx.arc(ex, ey, rad * 0.72, 0, Math.PI * 2);
-    ctx.fill();
-    if (e.type === 'splitter') {   // ortadaki çatlak çizgisi
-      ctx.strokeStyle = '#1c1917'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(ex - rad * 0.5, ey - rad * 0.2); ctx.lineTo(ex, ey + rad * 0.25); ctx.lineTo(ex + rad * 0.5, ey - rad * 0.2); ctx.stroke();
+    if (enemySpriteImg._ready && enemySpriteImg.naturalWidth > 0) {
+      const sz = (rad + 6) * 2.4;
+      ctx.save();
+      ctx.translate(ex, ey);
+      ctx.rotate(e.phase * 0.7);
+      if (freezeTimer > 0) {
+        ctx.strokeStyle = '#7dd3fc';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, rad + 4, 0, Math.PI * 2); ctx.stroke();
+      } else if (e.type === 'splitter') {
+        ctx.strokeStyle = '#fb923c';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, rad + 5, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.drawImage(enemySpriteImg, -sz / 2, -sz / 2, sz, sz);
+      ctx.restore();
+    } else {
+      ctx.strokeStyle = freezeTimer > 0 ? '#7dd3fc' : halka;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(ex, ey, rad + 3, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = freezeTimer > 0 ? '#0284c7' : anaRenk;
+      ctx.beginPath();
+      ctx.arc(ex, ey, rad * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+      if (e.type === 'splitter') {   // ortadaki çatlak çizgisi
+        ctx.strokeStyle = '#1c1917'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ex - rad * 0.5, ey - rad * 0.2); ctx.lineTo(ex, ey + rad * 0.25); ctx.lineTo(ex + rad * 0.5, ey - rad * 0.2); ctx.stroke();
+      }
     }
     ctx.shadowBlur = 0;
   }
@@ -1716,12 +1744,16 @@ function render() {
     ctx.globalAlpha = h.wait > 0 ? 0.35 + 0.3 * Math.sin(t * 2) : 1;
     ctx.shadowColor = freezeTimer > 0 ? '#38bdf8' : '#e879f9';
     ctx.shadowBlur = 22;
-    ctx.fillStyle = freezeTimer > 0 ? '#7dd3fc' : '#f0abfc';
-    ctx.beginPath();
-    ctx.moveTo(0, -12); ctx.lineTo(8, 0); ctx.lineTo(0, 12); ctx.lineTo(-8, 0); ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+    if (hunterSpriteImg._ready && hunterSpriteImg.naturalWidth > 0) {
+      ctx.drawImage(hunterSpriteImg, -16, -16, 32, 32);
+    } else {
+      ctx.fillStyle = freezeTimer > 0 ? '#7dd3fc' : '#f0abfc';
+      ctx.beginPath();
+      ctx.moveTo(0, -12); ctx.lineTo(8, 0); ctx.lineTo(0, 12); ctx.lineTo(-8, 0); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
   }
   // Oyuncu konum işareti: her şeyin üstünde, beyaz nabız halkası + dört yön işareti
@@ -1747,13 +1779,23 @@ function render() {
     // gövdeyi en üste yeniden çiz (düşman ya da iz altında kalmasın)
     ctx.shadowColor = shieldTimer > 0 ? '#38bdf8' : '#22c55e';
     ctx.shadowBlur = 16;
-    ctx.fillStyle = shieldTimer > 0 ? '#7dd3fc' : '#4ade80';
-    ctx.beginPath(); ctx.arc(sx, sy, Math.max(8, CELL * 0.82), 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(sx, sy, Math.max(8, CELL * 0.82), 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(sx, sy, Math.max(3, CELL * 0.3), 0, Math.PI * 2); ctx.fill();
+    if (cutterSpriteImg._ready && cutterSpriteImg.naturalWidth > 0) {
+      const ps = Math.max(24, CELL * 2.2);
+      ctx.drawImage(cutterSpriteImg, sx - ps / 2, sy - ps / 2, ps, ps);
+      if (shieldTimer > 0) {
+        ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(sx, sy, ps * 0.58, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+    } else {
+      ctx.fillStyle = shieldTimer > 0 ? '#7dd3fc' : '#4ade80';
+      ctx.beginPath(); ctx.arc(sx, sy, Math.max(8, CELL * 0.82), 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx, sy, Math.max(8, CELL * 0.82), 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(sx, sy, Math.max(3, CELL * 0.3), 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
   }
   // Dokunulmazlık sırasında oyuncu yanıp söner

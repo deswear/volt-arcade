@@ -722,6 +722,9 @@ tunnelBgImg.src = 'tunnel_nebula.png';
 const droneSpriteImg = new Image(); droneSpriteImg._ready = false;
 droneSpriteImg.onload = () => { droneSpriteImg._ready = true; if (gameState === 'menu') renderScene(); };
 droneSpriteImg.src = 'drone_rear.png';
+const mineSpriteImg = new Image(); mineSpriteImg._ready = false;
+mineSpriteImg.onload = () => { mineSpriteImg._ready = true; if (gameState === 'menu') renderScene(); };
+mineSpriteImg.src = 'laser_mine.png';
 
 function tutDraw(now) {
   const cv = document.getElementById('tutCanvas');
@@ -1302,10 +1305,17 @@ function renderScene() {
       const brad = Math.max(4, 21 * sc);
       ctx.save();
       ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 16;
-      ctx.fillStyle = '#f43f5e';
-      ctx.beginPath(); ctx.arc(bx, by, brad, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#fecdd3'; ctx.lineWidth = Math.max(1.5, 2 * sc);
-      ctx.beginPath(); ctx.arc(bx, by, brad * 0.55, 0, Math.PI * 2); ctx.stroke();
+      if (mineSpriteImg._ready && mineSpriteImg.naturalWidth > 0) {
+        const ms = brad * 2.6;
+        ctx.translate(bx, by);
+        ctx.rotate(g.bAngle);
+        ctx.drawImage(mineSpriteImg, -ms / 2, -ms / 2, ms, ms);
+      } else {
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath(); ctx.arc(bx, by, brad, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fecdd3'; ctx.lineWidth = Math.max(1.5, 2 * sc);
+        ctx.beginPath(); ctx.arc(bx, by, brad * 0.55, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.restore();
     }
   }
