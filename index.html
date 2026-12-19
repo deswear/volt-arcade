@@ -3,55 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'sha256-sbF+vS3SPA56FELByMz2JK/j/f8ZpH2t8fDDJ5EL8xU='; img-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Volt Arcade — Playable HTML5 &amp; Android Arcade Hub</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'sha256-yF9sneLChy15jgbTsJe9qLrxcvRCSHQlpVHoXsKPn9c='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Volt Arcade — Playable HTML5 &amp; Android Game Hub</title>
 <style>:root {
   --bg: #050814;
   --panel: #0c1328;
-  --border: rgba(56, 189, 248, 0.30);
+  --border: rgba(56, 189, 248, 0.28);
   --text: #f1f5f9;
   --muted: #94a3b8;
   --accent: #38bdf8;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: radial-gradient(circle at 20% 0%, #0f1d3d 0%, var(--bg) 52%); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
-main { max-width: 820px; margin: 0 auto; padding: 52px 20px 56px; }
-header { margin-bottom: 34px; }
+main { max-width: 1080px; margin: 0 auto; padding: 48px 20px 56px; }
+header { margin-bottom: 32px; }
 h1 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; }
-.sub { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 64ch; line-height: 1.55; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
-.card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s ease, border-color 0.16s ease; }
-.card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.65); }
-.thumb { height: 180px; background: linear-gradient(135deg, #0b1633, #172554); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sub { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 68ch; line-height: 1.55; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; }
+.card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.68); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42); }
+.thumb { height: 176px; background: linear-gradient(135deg, #0b1633, #172554); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+.card:hover .thumb img { transform: scale(1.03); }
 .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.body h2 { margin: 0; font-size: 1.2rem; }
-.body p { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.5; flex: 1; }
-.tag { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+.body h2 { margin: 0; font-size: 1.18rem; }
+.body p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; flex: 1; }
+.tag { display: inline-block; align-self: flex-start; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+.tag.rpg { background: rgba(250, 204, 21, 0.14); color: #fde047; }
+.tag.brawl { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+.tag.puzzle { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+.tag.godot { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 a.btn { text-decoration: none; font-size: 0.88rem; font-weight: 600; padding: 9px 14px; border-radius: 10px; background: var(--accent); color: #04101f; }
 a.btn.sec { background: transparent; color: var(--text); border: 1px solid rgba(148, 163, 184, 0.35); }
-section.more { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(148, 163, 184, 0.18); }
-section.more h3 { margin: 0 0 12px; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; }
-.links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); }
-.links a:hover { border-color: var(--accent); }
-
-footer { margin-top: 42px; color: var(--muted); font-size: 0.82rem; }
+footer { margin-top: 42px; padding-top: 20px; border-top: 1px solid rgba(148, 163, 184, 0.16); color: var(--muted); font-size: 0.84rem; }
 footer a { color: #7dd3fc; }</style>
 </head>
 <body>
 <main>
   <header>
     <h1>Volt Arcade</h1>
-    <p class="sub">Zero-dependency, offline-first HTML5 Canvas arcade games playable directly in your browser — with Android Closed Testing links for the mobile releases.</p>
+    <p class="sub">Zero-dependency, offline-first HTML5 Canvas, Godot 3D Web, and Android games — playable straight from your browser with zero tracking.</p>
   </header>
 
-  <section class="grid" aria-label="Arcade games">
+  <section class="grid" aria-label="Playable games">
     <article class="card">
       <div class="thumb"><img src="quadcopter/start_hero.jpg" alt="QUADCOPTER 3D Neon Tunnel"></div>
       <div class="body">
-        <span class="tag">Offline Arcade · EN/TR</span>
+        <span class="tag">Arcade · EN/TR</span>
         <h2>QUADCOPTER 3D: Neon Tunnel</h2>
         <p>Pilot a neon quadcopter through high-speed glowing gates, dodge orbital plasma mines, and chase top-10 runs.</p>
         <div class="actions">
@@ -64,7 +63,7 @@ footer a { color: #7dd3fc; }</style>
     <article class="card">
       <div class="thumb"><img src="volt-cut/start_hero.jpg" alt="VOLT-CUT Neon Area Slicer"></div>
       <div class="body">
-        <span class="tag">Offline Arcade · EN/TR</span>
+        <span class="tag">Arcade · EN/TR</span>
         <h2>VOLT-CUT: Neon Area Slicer</h2>
         <p>Slice neon circuit fields, trap roaming plasma sentinels, and uncover 6 painted artworks across escalating stages.</p>
         <div class="actions">
@@ -73,16 +72,58 @@ footer a { color: #7dd3fc; }</style>
         </div>
       </div>
     </article>
-  </section>
 
-  <section class="more" aria-label="More games">
-    <h3>More Playable Browser Games</h3>
-    <div class="links">
-      <a href="https://deswear.github.io/yasam-maratonu-2d/">Life Marathon 2D (HTML5 2D)</a>
-      <a href="https://deswear.github.io/street-grudge/">Street Grudge</a>
-      <a href="https://deswear.github.io/sihirli-makine/">Magic Machine</a>
-      <a href="https://deswear.github.io/yasam-maratonu-4d/oyna.html">Life Marathon 4D (Godot 3D Web)</a>
-    </div>
+    <article class="card">
+      <div class="thumb"><img src="thumbs/street_grudge.jpg" alt="Street Grudge Fighting Game"></div>
+      <div class="body">
+        <span class="tag brawl">Fighter · EN/TR</span>
+        <h2>Street Grudge v3.3</h2>
+        <p>Comic-noir split-screen brawler &amp; 2D fighting arena: 6-stage arcade ladder, painted fighter sprites, boss &amp; parry system.</p>
+        <div class="actions">
+          <a class="btn" href="https://deswear.github.io/street-grudge/">Play in Browser</a>
+          <a class="btn sec" href="https://github.com/deswear/street-grudge">Source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="thumbs/life_marathon_2d.jpg" alt="Life Marathon 2D Open World RPG"></div>
+      <div class="body">
+        <span class="tag rpg">HTML5 2D RPG · EN/TR</span>
+        <h2>Life Marathon 2D v14</h2>
+        <p>60 FPS open-world coastal life RPG: 5 biomes, Hardcore mode, Mastery reflex bar, live market, rush courier &amp; moral crossroads.</p>
+        <div class="actions">
+          <a class="btn" href="https://deswear.github.io/yasam-maratonu-2d/">Play in Browser</a>
+          <a class="btn sec" href="https://github.com/deswear/yasam-maratonu-2d">Source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="thumbs/magic_machine.jpg" alt="Magic Machine Puzzle Game"></div>
+      <div class="body">
+        <span class="tag puzzle">Puzzle PWA · EN/TR</span>
+        <h2>Magic Machine</h2>
+        <p>Reverse-engineering &amp; number-pattern puzzle with Mia: 20 levels incl. Quantum Master, Daily Machine &amp; custom rule builder.</p>
+        <div class="actions">
+          <a class="btn" href="https://deswear.github.io/sihirli-makine/">Play in Browser</a>
+          <a class="btn sec" href="https://github.com/deswear/sihirli-makine">Source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="thumbs/life_marathon_4d.jpg" alt="Life Marathon 4D Godot 3D Web"></div>
+      <div class="body">
+        <span class="tag godot">Godot 4.3 · 3D Web</span>
+        <h2>Life Marathon 4D</h2>
+        <p>3D isometric life &amp; time RPG exported from Godot 4.3 to WebAssembly/WebGL2 for instant browser play.</p>
+        <div class="actions">
+          <a class="btn" href="https://deswear.github.io/yasam-maratonu-4d/oyna.html">Play in Browser</a>
+          <a class="btn sec" href="https://github.com/deswear/yasam-maratonu-4d">Source</a>
+        </div>
+      </div>
+    </article>
   </section>
 
   <footer>

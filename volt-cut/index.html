@@ -27,10 +27,9 @@ html,body{position:fixed;inset:0;width:100%;height:100%;background:#030610;color
 canvas{display:block;width:100vw;height:100vh}
 #overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(3,6,16,.20) 0%,rgba(3,6,16,.62) 100%),url('start_hero.jpg') center/cover no-repeat;z-index:20;padding:24px;text-align:center;transition:background .22s ease}
 #overlay.is-paused{background:rgba(3,6,16,.50);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.ovCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;width:100%;max-width:392px;padding:18px 20px 22px;border-radius:24px;background:rgba(6,12,28,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(56,189,248,.42);box-shadow:0 24px 64px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.10)}
-.ovHero{width:100%;height:122px;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.38);box-shadow:0 8px 22px rgba(0,0,0,.45)}
-.ovHero img{width:100%;height:100%;object-fit:cover;display:block}
-#overlay.is-paused .ovHero{display:none}
+.ovCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:392px;padding:22px 22px 22px;border-radius:24px;background:rgba(6,12,28,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(56,189,248,.42);box-shadow:0 24px 64px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.10)}
+.ovEmblem{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(56,189,248,.58));margin-bottom:-2px}
+#overlay.is-paused .ovEmblem{display:none}
 #ovBadge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.42);color:#7dd3fc;font-size:10.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
 #overlay.is-paused #ovBadge{background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.52);color:#fef08a}
 #btnHub{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.36);color:#e2e8f0;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -82,7 +81,7 @@ p{font-size:13.5px;color:#cbd5e1;max-width:340px;line-height:1.5}
   <a id="btnHub" href="../" aria-label="Volt Arcade Hub">← ARCADE</a>
   <button class="hbtn" id="btnLang" onclick="toggleLang()" aria-label="Dil">🌐 TR</button>
   <div class="ovCard">
-    <div class="ovHero"><img src="start_hero.jpg" alt=""></div>
+    <img class="ovEmblem" src="cutter_ship.png" alt="">
     <div id="ovBadge">NEON AREA SLICER</div>
     <h1 id="ovTitle">VOLT-CUT</h1>
     <p id="ovSub">Ekrana dokunup sürükleyerek lazer hattı çiz. Çizginin içine hapsettiğin çekirdekler anında imha olur; güvenli sınırdan parmağını çekince durursun.</p>
