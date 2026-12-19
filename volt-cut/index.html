@@ -25,8 +25,14 @@ html,body{position:fixed;inset:0;width:100%;height:100%;background:#030610;color
 #barWrap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);left:0;right:0;height:4px;background:#0f172a;z-index:10}
 #bar{height:100%;width:0%;background:linear-gradient(90deg,#0284c7,#22d3ee,#4ade80);transition:width .12s linear}
 canvas{display:block;width:100vw;height:100vh}
-#overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(3,6,16,.50) 0%,rgba(3,6,16,.84) 100%),url('bg_circuit.png') center/cover no-repeat;z-index:20;padding:24px;text-align:center}
-h1{font-size:34px;font-weight:900;letter-spacing:3px;color:#f8fafc;text-shadow:0 2px 10px rgba(0,0,0,.72)}
+#overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(3,6,16,.44) 0%,rgba(3,6,16,.86) 100%),url('start_hero.jpg') center/cover no-repeat;z-index:20;padding:24px;text-align:center;transition:background .22s ease}
+#overlay.is-paused{background:rgba(3,6,16,.50);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ovCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:380px;padding:26px 22px 22px;border-radius:24px;background:rgba(6,12,28,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(56,189,248,.34);box-shadow:0 24px 64px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.08)}
+#ovBadge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.42);color:#7dd3fc;font-size:10.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+#overlay.is-paused #ovBadge{background:rgba(250,204,21,.16);border-color:rgba(250,204,21,.52);color:#fef08a}
+#btnHub{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.36);color:#e2e8f0;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#btnHub:hover{border-color:#38bdf8;color:#fff}
+h1{font-size:34px;font-weight:900;letter-spacing:3px;color:#f8fafc;text-shadow:0 2px 14px rgba(56,189,248,.32),0 2px 10px rgba(0,0,0,.78)}
 p{font-size:13.5px;color:#cbd5e1;max-width:340px;line-height:1.5}
 .btnRow{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px}
 .pbtn{background:linear-gradient(135deg,#0369a1,#1d4ed8);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 28px;font-size:15px;font-weight:900;letter-spacing:1px;box-shadow:0 8px 22px rgba(0,0,0,.55);cursor:pointer}
@@ -70,16 +76,20 @@ p{font-size:13.5px;color:#cbd5e1;max-width:340px;line-height:1.5}
 <div id="toast"></div>
 
 <div id="overlay">
+  <a id="btnHub" href="../" aria-label="Volt Arcade Hub">← ARCADE</a>
   <button class="hbtn" id="btnLang" onclick="toggleLang()" aria-label="Dil">🌐 TR</button>
-  <h1 id="ovTitle">VOLT-CUT</h1>
-  <p id="ovSub">Ekrana dokunup sürükleyerek lazer hattı çiz. Çizginin içine hapsettiğin çekirdekler anında imha olur; güvenli sınırdan parmağını çekince durursun.</p>
-  <div id="ovRecord">🏆 YENİ REKOR!</div>
-  <div id="ovStars"></div>
-  <div id="ovStats"></div>
-  <div class="btnRow">
-    <button class="pbtn" id="ovBtn" onclick="handlePrimaryBtn()">OYUNA BAŞLA</button>
-    <button class="pbtn sec" id="ovHowBtn" onclick="openTutorial(false)">NASIL OYNANIR? ❓</button>
-    <button class="pbtn sec" id="ovRestartBtn" style="display:none" onclick="restartFullGame()">YENİDEN BAŞLAT ↻</button>
+  <div class="ovCard">
+    <div id="ovBadge">NEON AREA SLICER</div>
+    <h1 id="ovTitle">VOLT-CUT</h1>
+    <p id="ovSub">Ekrana dokunup sürükleyerek lazer hattı çiz. Çizginin içine hapsettiğin çekirdekler anında imha olur; güvenli sınırdan parmağını çekince durursun.</p>
+    <div id="ovRecord">🏆 YENİ REKOR!</div>
+    <div id="ovStars"></div>
+    <div id="ovStats"></div>
+    <div class="btnRow">
+      <button class="pbtn" id="ovBtn" onclick="handlePrimaryBtn()">OYUNA BAŞLA</button>
+      <button class="pbtn sec" id="ovHowBtn" onclick="openTutorial(false)">NASIL OYNANIR? ❓</button>
+      <button class="pbtn sec" id="ovRestartBtn" style="display:none" onclick="restartFullGame()">YENİDEN BAŞLAT ↻</button>
+    </div>
   </div>
 </div>
 
@@ -110,7 +120,23 @@ const stScoreEl = document.getElementById('stScore');
 const stLifeEl = document.getElementById('stLife');
 const barEl = document.getElementById('bar');
 const overlayEl = document.getElementById('overlay');
+const ovBadgeEl = document.getElementById('ovBadge');
 const ovTitleEl = document.getElementById('ovTitle');
+function syncOverlayMode() {
+  if (!overlayEl) return;
+  overlayEl.classList.toggle('is-paused', gameState === 'paused');
+  if (!ovBadgeEl) return;
+  const isEn = save && save.dil === 'en';
+  if (gameState === 'paused') {
+    ovBadgeEl.textContent = isEn ? '❚❚ PAUSED' : '❚❚ DURAKLATILDI';
+  } else if (gameState === 'level_win') {
+    ovBadgeEl.textContent = isEn ? 'STAGE CLEAR' : 'SEVİYE TAMAM';
+  } else if (gameState === 'gameover') {
+    ovBadgeEl.textContent = isEn ? 'RUN OVER' : 'OYUN BİTTİ';
+  } else {
+    ovBadgeEl.textContent = 'NEON AREA SLICER';
+  }
+}
 const ovSubEl = document.getElementById('ovSub');
 const ovBtnEl = document.getElementById('ovBtn');
 const ovRestartBtnEl = document.getElementById('ovRestartBtn');
@@ -445,6 +471,7 @@ function applyLangUI() {
     renderEndOverlayText();
     ovStatsEl.innerHTML = menuStatsText();
   }
+  syncOverlayMode();
   const tutEl = document.getElementById('tut');
   if (tutEl && tutEl.style.display === 'flex') showTutorialStep();
   if (grid.length > 0) updateHud();
@@ -694,6 +721,7 @@ function setPausedState(paused) {
     document.getElementById('ovHowBtn').style.display = 'block';
     ovStatsEl.style.display = 'block';
     ovStatsEl.innerHTML = menuStatsText();
+    syncOverlayMode();
     overlayEl.style.display = 'flex';
   } else if (!paused && gameState === 'paused') {
     overlayEl.style.display = 'none';
@@ -701,6 +729,7 @@ function setPausedState(paused) {
     document.getElementById('ovHowBtn').style.display = 'none';
     ovStarsEl.style.display = 'none'; ovRecordEl.style.display = 'none'; ovStatsEl.style.display = 'none';
     gameState = 'playing';
+    syncOverlayMode();
     startLoop();
   }
 }
@@ -822,6 +851,7 @@ function startNewGame() {
   runStartRecord = save.rekor; recordToastShown = false;
   initLevel();
   gameState = 'playing';
+  syncOverlayMode();
   startLoop();
 }
 
@@ -844,6 +874,7 @@ function handlePrimaryBtn() {
   if (level === 1) { runStartRecord = save.rekor; recordToastShown = false; }
   initLevel();
   gameState = 'playing';
+  syncOverlayMode();
   startLoop();
 }
 
@@ -900,6 +931,7 @@ function showEndOverlay(endInfo, newState, stars) {
   if (newState === 'gameover' && newRecord) { ovTitleEl.textContent = T().gameOverTitle; celebrateRecord(); }
   document.getElementById('ovHowBtn').style.display = 'none';
   ovRestartBtnEl.style.display = (newState === 'level_win') ? 'block' : 'none';
+  syncOverlayMode();
   overlayEl.style.display = 'flex';
 }
 
@@ -1561,6 +1593,17 @@ function render() {
     ctx.stroke();
   }
 
+  // Subtle radial ambient spotlight for crisp figure-ground depth over uncaptured arena
+  const ambGrad = ctx.createRadialGradient(
+    OX + arenaW * 0.5, OY + arenaH * 0.45, Math.min(arenaW, arenaH) * 0.08,
+    OX + arenaW * 0.5, OY + arenaH * 0.5, Math.max(arenaW, arenaH) * 0.72
+  );
+  ambGrad.addColorStop(0, 'rgba(56, 189, 248, 0.07)');
+  ambGrad.addColorStop(0.6, 'rgba(3, 6, 16, 0.04)');
+  ambGrad.addColorStop(1, 'rgba(2, 4, 12, 0.44)');
+  ctx.fillStyle = ambGrad;
+  ctx.fillRect(OX, OY, arenaW, arenaH);
+
   // Painted Art-Reveal Territory (unique hand-painted artwork per level!)
   const activeReveal = getVoltRevealImg(level);
   if (activeReveal && activeReveal._ready && activeReveal.naturalWidth > 0 && arenaW > 0 && arenaH > 0) {
@@ -1625,6 +1668,25 @@ function render() {
   if (ctx.roundRect) ctx.roundRect(OX, OY, arenaW, arenaH, 8);
   else ctx.rect(OX, OY, arenaW, arenaH);
   ctx.stroke();
+
+  // Crisp glowing arcade corner brackets matching the active stage theme
+  const brLen = Math.max(10, Math.min(20, Math.min(arenaW, arenaH) * 0.06));
+  ctx.save();
+  ctx.strokeStyle = theme.frame;
+  ctx.lineWidth = 3;
+  ctx.shadowColor = theme.frame;
+  ctx.shadowBlur = 10;
+  ctx.beginPath();
+  // TL
+  ctx.moveTo(OX - 1, OY + brLen); ctx.lineTo(OX - 1, OY - 1); ctx.lineTo(OX + brLen, OY - 1);
+  // TR
+  ctx.moveTo(OX + arenaW - brLen, OY - 1); ctx.lineTo(OX + arenaW + 1, OY - 1); ctx.lineTo(OX + arenaW + 1, OY + brLen);
+  // BL
+  ctx.moveTo(OX - 1, OY + arenaH - brLen); ctx.lineTo(OX - 1, OY + arenaH + 1); ctx.lineTo(OX + brLen, OY + arenaH + 1);
+  // BR
+  ctx.moveTo(OX + arenaW - brLen, OY + arenaH + 1); ctx.lineTo(OX + arenaW + 1, OY + arenaH + 1); ctx.lineTo(OX + arenaW + 1, OY + arenaH - brLen);
+  ctx.stroke();
+  ctx.restore();
 
   // Güçlendirmeler
   for (let i = 0; i < powerups.length; i++) {

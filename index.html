@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'sha256-kr+epw0dJdqXdbaZUu6XzyTSujp+mANlKBBwP4XYK/U='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'sha256-Cb3pAiqtLTg4ZtieuVwFPStsGNqZnx491QpT8glBtmc='; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Volt Arcade — Playable HTML5 &amp; Android Arcade Hub</title>
 <style>:root {
   --bg: #050814;
@@ -36,6 +36,9 @@ section.more h3 { margin: 0 0 12px; font-size: 0.95rem; color: var(--muted); tex
 .links { display: flex; flex-wrap: wrap; gap: 10px; }
 .links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); }
 .links a:hover { border-color: var(--accent); }
+
+.sim-row { margin-top: 20px; }
+.sim-row h3 { margin: 0 0 10px; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 footer { margin-top: 42px; color: var(--muted); font-size: 0.82rem; }
 footer a { color: #7dd3fc; }</style>
 </head>
@@ -48,7 +51,7 @@ footer a { color: #7dd3fc; }</style>
 
   <section class="grid" aria-label="Arcade games">
     <article class="card">
-      <div class="thumb"><img src="quadcopter/tunnel_nebula.png" alt="QUADCOPTER 3D Neon Tunnel"></div>
+      <div class="thumb"><img src="quadcopter/start_hero.jpg" alt="QUADCOPTER 3D Neon Tunnel"></div>
       <div class="body">
         <span class="tag">Offline Arcade · EN/TR</span>
         <h2>QUADCOPTER 3D: Neon Tunnel</h2>
@@ -61,7 +64,7 @@ footer a { color: #7dd3fc; }</style>
     </article>
 
     <article class="card">
-      <div class="thumb"><img src="volt-cut/icon-512.png" alt="VOLT-CUT Neon Area Slicer"></div>
+      <div class="thumb"><img src="volt-cut/start_hero.jpg" alt="VOLT-CUT Neon Area Slicer"></div>
       <div class="body">
         <span class="tag">Offline Arcade · EN/TR</span>
         <h2>VOLT-CUT: Neon Area Slicer</h2>
@@ -77,11 +80,17 @@ footer a { color: #7dd3fc; }</style>
   <section class="more" aria-label="More games">
     <h3>More Playable Browser Games</h3>
     <div class="links">
-      <a href="https://deswear.github.io/yasam-maratonu-2d/">Life Marathon 2D</a>
+      <a href="https://deswear.github.io/yasam-maratonu-2d/">Life Marathon 2D (HTML5 2D)</a>
       <a href="https://deswear.github.io/street-grudge/">Street Grudge</a>
       <a href="https://deswear.github.io/sihirli-makine/">Magic Machine</a>
-      <a href="https://deswear.github.io/yasam-maratonu-4d/oyna.html">Life Marathon 4D (Godot Web)</a>
-      <a href="https://deswear.github.io/goliath-v4/">GOLIATH v4.1 Lab</a>
+      <a href="https://deswear.github.io/yasam-maratonu-4d/oyna.html">Life Marathon 4D (Godot 3D Web)</a>
+    </div>
+    <div class="sim-row">
+      <h3>Interactive Simulation</h3>
+      <div class="links">
+        <a href="https://deswear.github.io/goliath-v4/">GOLIATH v4.1 Particle Lab</a>
+        <a href="https://deswear.github.io/goliath-v4/goliath-wormhole-3d.html">GOLIATH 3D Wormhole</a>
+      </div>
     </div>
   </section>
 
