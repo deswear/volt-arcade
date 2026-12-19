@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'sha256-aUWCsmosfzqqR6/5PaAd6UueBJX3gBIkE/kldGHlmKM='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Volt Arcade — Playable HTML5 &amp; Android Arcade Hub</title>
+<style>:root {
+  --bg: #050814;
+  --panel: #0c1328;
+  --border: rgba(56, 189, 248, 0.28);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent2: #22c55e;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: radial-gradient(circle at 20% 0%, #0f1d3d 0%, var(--bg) 52%); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+main { max-width: 980px; margin: 0 auto; padding: 48px 20px 56px; }
+header { margin-bottom: 34px; }
+h1 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; }
+.sub { margin: 0; color: var(--muted); font-size: 1.02rem; max-width: 68ch; line-height: 1.55; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s ease, border-color 0.16s ease; }
+.card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.65); }
+.thumb { height: 150px; background: linear-gradient(135deg, #0b1633, #172554); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-icon { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.06em; color: #7dd3fc; }
+.body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.body h2 { margin: 0; font-size: 1.15rem; }
+.body p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.48; flex: 1; }
+.tag { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+a.btn { text-decoration: none; font-size: 0.86rem; font-weight: 600; padding: 8px 13px; border-radius: 10px; background: var(--accent); color: #04101f; }
+a.btn.sec { background: transparent; color: var(--text); border: 1px solid rgba(148, 163, 184, 0.35); }
+section.more { margin-top: 38px; padding-top: 24px; border-top: 1px solid rgba(148, 163, 184, 0.18); }
+section.more h3 { margin: 0 0 12px; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); }
+.links a:hover { border-color: var(--accent); }
+footer { margin-top: 42px; color: var(--muted); font-size: 0.82rem; }
+footer a { color: #7dd3fc; }</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Volt Arcade</h1>
+    <p class="sub">Zero-dependency, fast-loading HTML5 Canvas arcade games playable directly in your browser — with Android Closed Testing links for the mobile builds.</p>
+  </header>
+
+  <section class="grid" aria-label="Arcade games">
+    <article class="card">
+      <div class="thumb"><img src="quadcopter/tunnel_nebula.png" alt="QUADCOPTER 3D Neon Tunnel"></div>
+      <div class="body">
+        <span class="tag">Offline Arcade · EN/TR</span>
+        <h2>QUADCOPTER 3D: Neon Tunnel</h2>
+        <p>Pilot a neon quadcopter through high-speed glowing gates, dodge orbital mines, and chase top-10 runs.</p>
+        <div class="actions">
+          <a class="btn" href="./quadcopter/">Play in Browser</a>
+          <a class="btn sec" href="https://play.google.com/apps/testing/com.berkehan.quadtunnel3d">Play Closed Test</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><img src="volt-cut/icon-512.png" alt="VOLT-CUT Neon Area Slicer"></div>
+      <div class="body">
+        <span class="tag">Offline Arcade · EN/TR</span>
+        <h2>VOLT-CUT: Neon Area Slicer</h2>
+        <p>Slice neon circuit fields, trap roaming hazards, and unlock glowing background art across escalating stages.</p>
+        <div class="actions">
+          <a class="btn" href="./volt-cut/">Play in Browser</a>
+          <a class="btn sec" href="https://play.google.com/apps/testing/com.berkehan.voltcut">Play Closed Test</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><span class="thumb-icon">3-IN-1</span></div>
+      <div class="body">
+        <span class="tag">Offline HTML5</span>
+        <h2>Volt Arcade 3-in-1</h2>
+        <p>A compact single-file bundle of three instant-start neon arcade mini-games.</p>
+        <div class="actions">
+          <a class="btn" href="./volt-arcade-3in1/">Play in Browser</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb"><span class="thumb-icon">VOLTREX</span></div>
+      <div class="body">
+        <span class="tag">Browser HTML5</span>
+        <h2>VoltRex Play</h2>
+        <p>Instant-play browser 3D runner experiment built on lightweight static HTML5 assets.</p>
+        <div class="actions">
+          <a class="btn" href="./voltrex-play/">Play in Browser</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="more" aria-label="More games">
+    <h3>More Playable Browser Games</h3>
+    <div class="links">
+      <a href="https://deswear.github.io/yasam-maratonu-2d/">Life Marathon 2D</a>
+      <a href="https://deswear.github.io/street-grudge/">Street Grudge</a>
+      <a href="https://deswear.github.io/sihirli-makine/">Magic Machine</a>
+      <a href="https://deswear.github.io/yasam-maratonu-4d/oyna.html">Life Marathon 4D (Godot Web)</a>
+      <a href="https://deswear.github.io/goliath-v4/">GOLIATH v4.1 Lab</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>Static web builds only · Zero tracking · Source hub: <a href="https://github.com/deswear/volt-arcade">github.com/deswear/volt-arcade</a></p>
+  </footer>
+</main>
+</body>
+</html>
