@@ -158,19 +158,6 @@ const toastEl = document.getElementById('toast');
 const overlayEl = document.getElementById('overlay');
 const ovBadgeEl = document.getElementById('ovBadge');
 const ovTitleEl = document.getElementById('ovTitle');
-function syncOverlayMode() {
-  if (!overlayEl) return;
-  overlayEl.classList.toggle('is-paused', gameState === 'paused');
-  if (!ovBadgeEl) return;
-  const isEn = typeof save !== 'undefined' && save && save.dil === 'en';
-  if (gameState === 'paused') {
-    ovBadgeEl.textContent = isEn ? '❚❚ PAUSED' : '❚❚ DURAKLATILDI';
-  } else if (gameState === 'gameover') {
-    ovBadgeEl.textContent = isEn ? 'FLIGHT ENDED' : 'UÇUŞ BİTTİ';
-  } else {
-    ovBadgeEl.textContent = 'NEON TUNNEL 3D';
-  }
-}
 const ovSubEl = document.getElementById('ovSub');
 const ovBtnEl = document.getElementById('ovBtn');
 const ovHowBtnEl = document.getElementById('ovHowBtn');
@@ -351,6 +338,19 @@ function loadSave() {
 let save = loadSave();
 function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 function T() { return I18N[save.dil === 'en' ? 'en' : 'tr']; }
+function syncOverlayMode() {
+  if (!overlayEl) return;
+  overlayEl.classList.toggle('is-paused', gameState === 'paused');
+  if (!ovBadgeEl) return;
+  const isEn = save && save.dil === 'en';
+  if (gameState === 'paused') {
+    ovBadgeEl.textContent = isEn ? '❚❚ PAUSED' : '❚❚ DURAKLATILDI';
+  } else if (gameState === 'gameover') {
+    ovBadgeEl.textContent = isEn ? 'FLIGHT ENDED' : 'UÇUŞ BİTTİ';
+  } else {
+    ovBadgeEl.textContent = 'NEON TUNNEL 3D';
+  }
+}
 
 const DIFFS = {
   easy:   { baseSpeed: 2.05, speedStep: 0.22, maxSpeed: 4.8, tol: 84, blockerLvl: 3, blockerChance: 0.28, mul: 1.0 },
@@ -589,10 +589,6 @@ function setLbTab(t) {
   beep(610, 0.05, 'triangle', 0.04);
 }
 
-function menuStatsHtml() {
-  return T().stats(save.rekor, save.enMesafe, save.tamIsabet);
-}
-
 function toggleLang() {
   unlockAudio();
   save.dil = save.dil === 'en' ? 'tr' : 'en';
@@ -633,17 +629,17 @@ function applyLangUI() {
     ovTitleEl.textContent = 'QUADCOPTER 3D';
     ovSubEl.textContent = tr.menuSub;
     ovBtnEl.textContent = tr.startBtn;
-    if (save.rekor > 0 || save.enMesafe > 0) { ovStatsEl.style.display = 'block'; ovStatsEl.innerHTML = menuStatsHtml(); }
+    if (save.rekor > 0 || save.enMesafe > 0) { ovStatsEl.style.display = 'block'; ovStatsEl.innerHTML = T().stats(save.rekor, save.enMesafe, save.tamIsabet); }
   } else if (gameState === 'paused') {
     ovTitleEl.textContent = tr.pausedTitle;
     ovSubEl.textContent = tr.pausedSub(level, dm, score);
     ovBtnEl.textContent = tr.resumeBtn;
-    ovStatsEl.innerHTML = menuStatsHtml();
+    ovStatsEl.innerHTML = T().stats(save.rekor, save.enMesafe, save.tamIsabet);
   } else if (gameState === 'gameover') {
     ovTitleEl.textContent = lastDeathReason === 'laser' ? tr.gameOverLaser : tr.gameOverMissed;
     ovSubEl.textContent = tr.gameOverSub(tr.diffs[currentDiff].name, dm, score);
     ovBtnEl.textContent = tr.playAgainBtn;
-    ovStatsEl.innerHTML = menuStatsHtml();
+    ovStatsEl.innerHTML = T().stats(save.rekor, save.enMesafe, save.tamIsabet);
   }
   syncOverlayMode();
   const tutEl = document.getElementById('tut');
@@ -651,7 +647,6 @@ function applyLangUI() {
   updateHud();
 }
 
-// Dokunmatik, fare ve klavye kontrolü
 let activeTouchId = null, lastTouch = null;
 canvas.addEventListener('touchstart', (e) => {
   if (e.cancelable) e.preventDefault();
@@ -711,7 +706,6 @@ window.addEventListener('keydown', (e) => {
 });
 window.addEventListener('keyup', (e) => { keys[e.key] = false; });
 
-// Öğretici (3 adım, canlandırmalı)
 let tutIndex = 0, tutRaf = null, tutT0 = 0, tutStartAfter = false;
 function openTutorial(startAfter) {
   unlockAudio();
@@ -867,7 +861,7 @@ function setPaused(p) {
     ovHowBtnEl.style.display = 'block';
     ovRestartBtnEl.style.display = 'block';
     ovStatsEl.style.display = 'block';
-    ovStatsEl.innerHTML = menuStatsHtml();
+    ovStatsEl.innerHTML = T().stats(save.rekor, save.enMesafe, save.tamIsabet);
     syncOverlayMode();
     overlayEl.style.display = 'flex';
   } else if (!p && gameState === 'paused') {
@@ -1003,7 +997,7 @@ function triggerDamage(reason) {
       ovRecordEl.style.display = 'none';
     }
     ovStatsEl.style.display = 'block';
-    ovStatsEl.innerHTML = menuStatsHtml();
+    ovStatsEl.innerHTML = T().stats(save.rekor, save.enMesafe, save.tamIsabet);
     syncOverlayMode();
     overlayEl.style.display = 'flex';
     if (isNewRecord) [660, 880, 1100, 1320].forEach((f, i) => setTimeout(() => beep(f, 0.12, 'triangle', 0.08), i * 105));
@@ -1087,7 +1081,6 @@ function stepSimulation(dt) {
     }
   }
 
-  // Güç küreleri
   for (let i = orbs.length - 1; i >= 0; i--) {
     const ob = orbs[i];
     ob.z -= dz;
@@ -1117,7 +1110,6 @@ function stepSimulation(dt) {
     spawnOrb(1550);
   }
 
-  // Enerji halkaları & mayınlar
   for (let i = 0; i < gates.length; i++) {
     const g = gates[i];
     g.z -= dz;
@@ -1141,7 +1133,6 @@ function stepSimulation(dt) {
         continue;
       }
 
-      // Başarılı geçiş!
       const isPerfect = err <= cfg.tol * 0.36;
       combo = Math.min(combo + 1, 9);
       const comboMul = 1 + Math.floor(combo / 2) * 0.25; // x1.0 .. x2.0
@@ -1192,7 +1183,6 @@ function renderScene() {
   ctx.fillStyle = bg;
   ctx.fillRect(-20, -20, W + 40, H + 40);
 
-  // Hand-painted Nano Banana deep cyber-turbine tunnel backdrop with parallax breathing!
   if (tunnelBgImg._ready && tunnelBgImg.naturalWidth > 0) {
     const pulse = 1.12 + Math.sin(playClock * 0.7) * 0.03;
     const ir = tunnelBgImg.naturalWidth / tunnelBgImg.naturalHeight;
@@ -1209,7 +1199,6 @@ function renderScene() {
     ctx.restore();
   }
 
-  // Yıldız / hız çizgileri
   ctx.fillStyle = 'rgba(226,232,240,.65)';
   for (let i = 0; i < stars.length; i++) {
     const st = stars[i];
@@ -1221,7 +1210,6 @@ function renderScene() {
     ctx.beginPath(); ctx.arc(sx, sy, sz * 0.7, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Radial speed-streak shimmer accent that intensifies at higher levels or hyper boost
   const streakCount = hyperTimer > 0 ? 18 : Math.min(14, 6 + level * 2);
   const streakAlpha = hyperTimer > 0 ? 0.34 : 0.12 + Math.min(0.14, level * 0.025);
   ctx.save();
@@ -1239,7 +1227,6 @@ function renderScene() {
   }
   ctx.restore();
 
-  // Smooth circular cyber-turbine rings (ZERO square strokeRect wireframes!)
   for (let i = 0; i < tunnelRings.length; i++) {
     const tr = tunnelRings[i];
     const sc = FOV / tr.z;
@@ -1253,7 +1240,6 @@ function renderScene() {
     ctx.stroke();
   }
 
-  // Güç küreleri
   for (let i = 0; i < orbs.length; i++) {
     const ob = orbs[i];
     if (ob.z <= 35) continue;
@@ -1271,7 +1257,6 @@ function renderScene() {
     ctx.restore();
   }
 
-  // Soft atmospheric vignette blending repeating side walls into the nebula vortex
   const tunVig = ctx.createRadialGradient(cx, cy, Math.min(W, H) * 0.24, cx, cy, Math.max(W, H) * 0.68);
   tunVig.addColorStop(0, 'rgba(0, 0, 0, 0)');
   tunVig.addColorStop(0.72, 'rgba(3, 6, 18, 0.28)');
@@ -1279,7 +1264,7 @@ function renderScene() {
   ctx.fillStyle = tunVig;
   ctx.fillRect(0, 0, W, H);
 
-  // Enerji kapıları (uzaktan yakına sıralı — 3D eğimli torus halkaları & Z-düzlemi derinlik ipucu!)
+  // uzaktan yakına sıralı
   const sorted = gates.slice().sort((a, b) => b.z - a.z);
   let closest = sorted[sorted.length - 1];
   for (let i = 0; i < sorted.length; i++) {
@@ -1294,7 +1279,6 @@ function renderScene() {
     const bull = err <= cfg.tol * 0.36;
     const approaching = isClosest && g.z < 240;
 
-    // Color shifts smoothly on approaching ring for fair Z-plane alignment!
     const ringMain = isClosest
       ? (approaching ? (bull ? '#facc15' : (aligned ? '#4ade80' : '#fb7185')) : zTheme.near)
       : zTheme.gate;
@@ -1305,12 +1289,10 @@ function renderScene() {
     ctx.globalAlpha = depthAlpha;
     ctx.rotate(g.rot);
 
-    // 1. Dark underside shadow bevel (gives real 3D torus thickness!)
     ctx.strokeStyle = 'rgba(2, 6, 20, 0.75)';
     ctx.lineWidth = tubeW + Math.max(2, 4 * sc);
     ctx.beginPath(); ctx.arc(0, Math.max(1, 2.5 * sc), rad, 0, Math.PI * 2); ctx.stroke();
 
-    // 2. Main metallic gradient torus body
     const rg = ctx.createLinearGradient(-rad, -rad, rad, rad);
     rg.addColorStop(0, ringMain);
     rg.addColorStop(0.5, isClosest ? '#ffffff' : `rgba(${zTheme.ring}, 0.92)`);
@@ -1321,13 +1303,11 @@ function renderScene() {
     ctx.lineWidth = tubeW;
     ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.stroke();
 
-    // 3. Crisp top specular highlight arc
     ctx.shadowBlur = 0;
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
     ctx.lineWidth = Math.max(1.2, 2.1 * sc);
     ctx.beginPath(); ctx.arc(0, 0, rad, -Math.PI * 0.85, -Math.PI * 0.15); ctx.stroke();
 
-    // 4. Inner bullseye + approaching Z-plane countdown halo
     if (isClosest) {
       ctx.strokeStyle = bull ? 'rgba(250, 204, 21, 0.92)' : 'rgba(250, 204, 21, 0.55)';
       ctx.lineWidth = Math.max(1.5, 2.2 * sc);
@@ -1371,7 +1351,6 @@ function renderScene() {
     }
   }
 
-  // Nişangâh rehberi (sıradaki kapıyla hizalanma durumu)
   if (closest && gameState === 'playing') {
     const err = Math.hypot(drone.x - closest.x, drone.y - closest.y);
     const aligned = err <= cfg.tol;
@@ -1391,7 +1370,6 @@ function renderScene() {
     ctx.restore();
   }
 
-  // 4 Rotorlu Quadcopter çizimi
   if (!(hitGrace > 0 && Math.floor(playClock * 14) % 2 === 0)) {
     const dxScreen = cx + drone.vx * 1.9, dyScreen = cy + 54 + drone.vy * 1.6;
     ctx.save();
@@ -1432,7 +1410,6 @@ function renderScene() {
     ctx.restore();
   }
 
-  // Parçacıklar ve puan yazıları
   for (let i = 0; i < particles.length; i++) {
     const pt = particles[i];
     ctx.globalAlpha = Math.max(0, pt.life);
@@ -1453,7 +1430,6 @@ function renderScene() {
   }
   ctx.globalAlpha = 1;
 
-  // Kombo göstergesi (sol alt)
   if (combo >= 2 && gameState === 'playing') {
     const mul = 1 + Math.floor(combo / 2) * 0.25;
     ctx.font = "900 13px 'Segoe UI',system-ui,sans-serif";
